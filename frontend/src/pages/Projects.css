@@ -1,0 +1,195 @@
+/* ─── PROJECTS PAGE ─── */
+
+.projects-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-8);
+  align-items: end;
+  margin-top: var(--space-6);
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.filter-tag {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 40px;
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.filter-tag:hover {
+  border-color: var(--graphite);
+  color: var(--text-primary);
+  background: var(--white);
+}
+
+.filter-tag.active {
+  background: var(--graphite);
+  border-color: var(--graphite);
+  color: var(--text-on-dark);
+}
+
+/* Project Cards */
+.projects-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.project-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: var(--surface-raised);
+  transition: box-shadow var(--duration-base), border-color var(--duration-base);
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-medium);
+}
+
+.project-card.featured {
+  border-color: var(--accent-light);
+  background: var(--accent-faint);
+}
+
+.project-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-card-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-8);
+  margin-bottom: var(--space-5);
+}
+
+.project-card-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.project-card-tags {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.project-problem {
+  background: var(--ivory-dark);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--accent-light);
+  margin-bottom: var(--space-4);
+}
+
+.project-card-tech {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  background: var(--ivory-dark);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.project-card-footer {
+  display: flex;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.project-link {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--duration-fast);
+}
+
+.project-link:hover { color: var(--text-primary); }
+
+.project-link-primary {
+  color: var(--accent);
+}
+
+.project-link-primary:hover { color: var(--accent-warm); }
+
+/* Experimental section */
+.experimental-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.experimental-items {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-medium);
+}
+
+.experimental-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 80px;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .projects-intro-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .filter-bar { justify-content: flex-start; }
+
+  .project-card-body {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .experimental-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .experimental-item {
+    grid-template-columns: 60px 1fr;
+  }
+  .experimental-item span:last-child { display: none; }
+}
